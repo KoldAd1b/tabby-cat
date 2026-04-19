@@ -1,0 +1,122 @@
+{
+  "name": "tabby-cat",
+  "displayName": "Tabby Cat",
+  "description": "AI code completion for VS Code",
+  "version": "0.0.2",
+  "icon": "assets/images/logo.png",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "keybindings": [
+      {
+        "command": "tabby-cat.acceptCompletion",
+        "key": "tab",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "tabby-cat.rejectCompletion",
+        "key": "escape",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Tabby Cat",
+      "properties": {
+        "tabby-cat.fireworksApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Fireworks AI API key"
+        },
+        "tabby-cat.groqApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Groq API key"
+        },
+        "tabby-cat.openrouterApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenRouter API key (default)"
+        },
+        "tabby-cat.model": {
+          "type": "string",
+          "default": "qwen/qwen3-32",
+          "description": "AI model to use for completions"
+        },
+        "tabby-cat.maxTokens": {
+          "type": "number",
+          "default": 500,
+          "minimum": 50,
+          "maximum": 5000,
+          "description": "Maximum tokens to generate"
+        },
+        "tabby-cat.completionCacheMaxEntries": {
+          "type": "number",
+          "default": 100,
+          "minimum": 10,
+          "maximum": 1000,
+          "description": "Maximum entries in completion cache"
+        },
+        "tabby-cat.completionCacheTtlMs": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 5000,
+          "maximum": 120000,
+          "description": "Completion Cache TTL in seconds"
+        },
+        "tabby-cat.lspCacheMaxEntries": {
+          "type": "number",
+          "default": 100,
+          "minimum": 10,
+          "maximum": 1000,
+          "description": "Maximum entries in completion cache"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "tabby-cat.helloWorld",
+        "title": "Hello World"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "download-grammar": "node scripts/download-grammar.js",
+    "postinstall": "npm run download-grammar"
+  },
+  "devDependencies": {
+    "@types/emscripten": "^1.41.5",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.109.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "tree-sitter-c": "^0.24.1",
+    "tree-sitter-cpp": "^0.23.4",
+    "tree-sitter-go": "^0.25.0",
+    "tree-sitter-java": "^0.23.5",
+    "tree-sitter-javascript": "^0.25.0",
+    "tree-sitter-python": "^0.25.0",
+    "tree-sitter-rust": "^0.24.0",
+    "tree-sitter-typescript": "^0.23.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "web-tree-sitter": "^0.26.5"
+  }
+}
